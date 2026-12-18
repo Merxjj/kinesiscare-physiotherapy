@@ -1,0 +1,415 @@
+/* ==========================================================================
+   KinesisCare Physiotherapy & Rehabilitation Center — Main Stylesheet
+   ========================================================================== */
+
+:root {
+  --kc-navy: #0f2942;
+  --kc-navy-dark: #091b2d;
+  --kc-teal: #0d9488;
+  --kc-teal-dark: #0f766e;
+  --kc-teal-soft: #f0fdfa;
+  --kc-teal-border: #99f6e4;
+  --kc-green: #059669;
+  --kc-green-soft: #ecfdf5;
+  --kc-slate: #334155;
+  --kc-muted: #64748b;
+  --kc-surface: #f8fafc;
+  --kc-border: #e2e8f0;
+  --kc-danger: #dc2626;
+  --kc-danger-soft: #fef2f2;
+  --kc-radius: 1rem;
+  --kc-radius-lg: 1.5rem;
+  --kc-shadow-sm: 0 2px 10px rgba(15, 41, 66, 0.05);
+  --kc-shadow-md: 0 10px 30px rgba(15, 41, 66, 0.08);
+  --kc-shadow-lg: 0 20px 45px rgba(15, 41, 66, 0.12);
+}
+
+/* Base Typography & Overflow Guard */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--kc-slate);
+  background-color: #ffffff;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  color: var(--kc-navy);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Accessibility: Skip Link & Focus Indicators */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1100;
+  background-color: var(--kc-navy);
+  color: #ffffff;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: #ffffff;
+  outline: 3px solid var(--kc-teal);
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--kc-teal);
+  outline-offset: 2px;
+}
+
+/* Reusable Color & Surface Utilities */
+.text-navy { color: var(--kc-navy) !important; }
+.text-teal { color: var(--kc-teal) !important; }
+.text-green-accent { color: var(--kc-green) !important; }
+.bg-navy { background-color: var(--kc-navy) !important; }
+.bg-surface { background-color: var(--kc-surface) !important; }
+.bg-teal-soft { background-color: var(--kc-teal-soft) !important; }
+.bg-green-soft { background-color: var(--kc-green-soft) !important; }
+
+/* Custom Buttons */
+.btn-teal {
+  background-color: var(--kc-teal);
+  border-color: var(--kc-teal);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.22s ease;
+}
+
+.btn-teal:hover,
+.btn-teal:focus-visible {
+  background-color: var(--kc-teal-dark);
+  border-color: var(--kc-teal-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+}
+
+.btn-outline-navy {
+  border: 2px solid var(--kc-navy);
+  color: var(--kc-navy);
+  background-color: transparent;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.22s ease;
+}
+
+.btn-outline-navy:hover,
+.btn-outline-navy:focus-visible {
+  background-color: var(--kc-navy);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Navbar */
+.kc-navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--kc-border);
+  transition: box-shadow 0.25s ease;
+}
+
+.kc-navbar.is-scrolled {
+  box-shadow: var(--kc-shadow-sm);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--kc-teal), var(--kc-navy));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.kc-nav-link {
+  color: var(--kc-slate);
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.kc-nav-link:hover,
+.kc-nav-link:focus-visible {
+  color: var(--kc-teal-dark);
+  background-color: var(--kc-teal-soft);
+}
+
+.kc-nav-link.active {
+  color: var(--kc-teal-dark);
+  font-weight: 600;
+  background-color: var(--kc-teal-soft);
+}
+
+/* Section Spacing & Badges */
+.section-py {
+  padding-block: 4.5rem;
+}
+
+@media (min-width: 992px) {
+  .section-py {
+    padding-block: 5.5rem;
+  }
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--kc-teal-soft);
+  color: var(--kc-teal-dark);
+  border: 1px solid var(--kc-teal-border);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 55%, #ecfdf5 100%);
+  padding-block: 3.5rem 4.5rem;
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .hero-section {
+    padding-block: 4.5rem 5.5rem;
+  }
+}
+
+.hero-image-wrap {
+  position: relative;
+  border-radius: var(--kc-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--kc-shadow-lg);
+}
+
+.hero-image-wrap img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-floating-card {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--kc-border);
+  border-radius: var(--kc-radius);
+  box-shadow: var(--kc-shadow-md);
+  padding: 0.9rem 1.15rem;
+}
+
+/* Page Banner (About & Contact) */
+.page-header {
+  background: linear-gradient(135deg, var(--kc-navy) 0%, #143d61 65%, #0f5257 100%);
+  color: #ffffff;
+  padding-block: 3.75rem;
+}
+
+.page-header h1 {
+  color: #ffffff;
+}
+
+/* Cards & Hover Effects */
+.kc-card {
+  background-color: #ffffff;
+  border: 1px solid var(--kc-border);
+  border-radius: var(--kc-radius);
+  box-shadow: var(--kc-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.kc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--kc-shadow-md);
+  border-color: var(--kc-teal-border);
+}
+
+.icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 0.875rem;
+  background-color: var(--kc-teal-soft);
+  color: var(--kc-teal-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.icon-box-green {
+  background-color: var(--kc-green-soft);
+  color: var(--kc-green);
+}
+
+/* Therapist Portrait Cards */
+.therapist-img-wrap {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-top-left-radius: calc(var(--kc-radius) - 1px);
+  border-top-right-radius: calc(var(--kc-radius) - 1px);
+  background-color: var(--kc-surface);
+}
+
+.therapist-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+
+.kc-card:hover .therapist-img-wrap img {
+  transform: scale(1.03);
+}
+
+/* Facility Image */
+.facility-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--kc-radius-lg);
+  box-shadow: var(--kc-shadow-md);
+}
+
+/* CTA Banner */
+.cta-banner {
+  background: linear-gradient(135deg, var(--kc-navy) 0%, #134e4a 100%);
+  border-radius: var(--kc-radius-lg);
+  color: #ffffff;
+  box-shadow: var(--kc-shadow-lg);
+}
+
+.cta-banner h2 {
+  color: #ffffff;
+}
+
+/* Contact Form Validation Styling */
+.kc-form-control {
+  min-height: 48px;
+  font-size: 1rem;
+  border-radius: 0.65rem;
+  border: 1.5px solid #cbd5e1;
+  padding: 0.65rem 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.kc-form-control:focus {
+  border-color: var(--kc-teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+}
+
+.kc-form-control.is-invalid {
+  border-color: var(--kc-danger);
+  background-color: var(--kc-danger-soft);
+  background-image: none;
+}
+
+.kc-form-control.is-valid {
+  border-color: var(--kc-green);
+  background-image: none;
+}
+
+.field-error {
+  display: none;
+  color: var(--kc-danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.35rem;
+}
+
+.field-error.is-visible {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Footer */
+.kc-footer {
+  background-color: var(--kc-navy-dark);
+  color: #cbd5e1;
+}
+
+.kc-footer h2,
+.kc-footer h3,
+.kc-footer h4,
+.kc-footer h5 {
+  color: #ffffff;
+}
+
+.kc-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.kc-footer a:hover,
+.kc-footer a:focus-visible {
+  color: #5eead4;
+}
+
+.social-pill {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-pill:hover,
+.social-pill:focus-visible {
+  background-color: var(--kc-teal);
+  transform: translateY(-2px);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kc-card,
+  .btn-teal,
+  .btn-outline-navy,
+  .therapist-img-wrap img,
+  .social-pill {
+    transition: none;
+    transform: none !important;
+  }
+}

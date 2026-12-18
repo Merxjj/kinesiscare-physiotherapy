@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Appointments | KinesisCare Physiotherapy</title>
+  <meta name="description" content="Contact KinesisCare Physiotherapy &amp; Rehabilitation Center or request a 1-on-1 appointment online.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navbar -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg kc-navbar py-3" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <i class="bi bi-heart-pulse-fill"></i>
+          </span>
+          <span class="d-flex flex-column lh-1">
+            <span class="font-heading fs-5 text-navy">KinesisCare</span>
+            <span class="text-muted" style="font-size: 0.72rem; font-weight: 500;">Physiotherapy &amp; Rehab</span>
+          </span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavbar" aria-controls="primaryNavbar" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="primaryNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2 mt-3 mt-lg-0">
+            <li class="nav-item">
+              <a class="nav-link kc-nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link kc-nav-link" href="about.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link kc-nav-link active" aria-current="page" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+          <div class="d-flex mt-2 mt-lg-0">
+            <a href="contact.html?type=appointment" class="btn btn-teal w-100 w-lg-auto">
+              <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>Book Appointment
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 px-3 py-2 rounded-pill mb-3">
+              Get in Touch
+            </span>
+            <h1 class="display-5 fw-bold mb-3">Contact Us &amp; Book an Appointment</h1>
+            <p class="lead text-white-50 mb-0">
+              Have a question about your symptoms or ready to schedule an evaluation? Send us a message and our care coordinator will respond promptly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form & Clinic Details -->
+    <section class="section-py bg-surface">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <!-- Contact Form Card -->
+          <div class="col-lg-7">
+            <div class="kc-card p-4 p-md-5">
+              <h2 class="h3 mb-2">Send Us a Message</h2>
+              <p class="text-secondary small mb-4">
+                Fields marked with <span class="text-danger fw-bold" aria-hidden="true">*</span><span class="visually-hidden">an asterisk</span> are required.
+              </p>
+
+              <!-- Success Message (hidden until valid submission) -->
+              <div id="formSuccess" class="d-none p-4 rounded-4 bg-green-soft border border-success border-opacity-25 text-center" role="status" aria-live="polite" tabindex="-1">
+                <div class="icon-box icon-box-green bg-white mx-auto mb-3 shadow-sm">
+                  <i class="bi bi-check-lg fs-3" aria-hidden="true"></i>
+                </div>
+                <h3 class="h4 text-navy mb-2">Request Received Successfully!</h3>
+                <p id="successSummary" class="text-secondary mb-4"></p>
+                <button type="button" id="sendAnotherBtn" class="btn btn-teal">
+                  <i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>Send Another Enquiry
+                </button>
+              </div>
+
+              <!-- Contact Form -->
+              <form id="contactForm" novalidate aria-labelledby="formHeading">
+                <span id="formHeading" class="visually-hidden">Contact and Appointment Enquiry Form</span>
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="enquiryType" class="form-label fw-semibold text-navy">Enquiry Type</label>
+                    <select id="enquiryType" name="enquiryType" class="form-select kc-form-control">
+                      <option value="general">General Enquiry</option>
+                      <option value="appointment">Appointment Enquiry</option>
+                    </select>
+                  </div>
+
+                  <!-- Optional Appointment Fields -->
+                  <div id="appointmentFields" class="col-12 d-none">
+                    <div class="p-3 rounded-3 bg-teal-soft border border-teal-subtle">
+                      <div class="row g-3">
+                        <div class="col-md-6">
+                          <label for="preferredService" class="form-label fw-semibold text-navy small">Preferred Service</label>
+                          <select id="preferredService" name="preferredService" class="form-select kc-form-control">
+                            <option value="Orthopedic &amp; Spine Rehab">Orthopedic &amp; Spine Rehab</option>
+                            <option value="Sports Injury Recovery">Sports Injury Recovery</option>
+                            <option value="Neurological Rehabilitation">Neurological Rehabilitation</option>
+                            <option value="Post-Surgical Rehabilitation">Post-Surgical Rehabilitation</option>
+                            <option value="Dry Needling &amp; Manual Therapy">Dry Needling &amp; Manual Therapy</option>
+                          </select>
+                        </div>
+                        <div class="col-md-6">
+                          <label for="preferredDate" class="form-label fw-semibold text-navy small">Preferred Date (Optional)</label>
+                          <input type="date" id="preferredDate" name="preferredDate" class="form-control kc-form-control">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="fullName" class="form-label fw-semibold text-navy">
+                      Full Name <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      class="form-control kc-form-control"
+                      placeholder="e.g., Aarav Sharma"
+                      autocomplete="name"
+                      required
+                    >
+                    <div id="fullNameError" class="field-error">
+                      <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="emailAddress" class="form-label fw-semibold text-navy">
+                      Email Address <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="emailAddress"
+                      name="emailAddress"
+                      class="form-control kc-form-control"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      required
+                    >
+                    <div id="emailAddressError" class="field-error">
+                      <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="phoneNumber" class="form-label fw-semibold text-navy">
+                      Phone Number <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="phoneNumber"
+                      name="phoneNumber"
+                      class="form-control kc-form-control"
+                      placeholder="+91 98765 43210"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      required
+                    >
+                    <div id="phoneNumberError" class="field-error">
+                      <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="message" class="form-label fw-semibold text-navy">
+                      Message / Symptoms <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="4"
+                      class="form-control kc-form-control"
+                      placeholder="Tell us briefly about your pain, injury, or preferred appointment time..."
+                      required
+                    ></textarea>
+                    <div id="messageError" class="field-error">
+                      <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+
+                  <div class="col-12 pt-2">
+                    <button type="submit" id="submitBtn" class="btn btn-teal btn-lg w-100">
+                      <i class="bi bi-send me-2" aria-hidden="true"></i>Submit Enquiry
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Clinic Info Sidebar -->
+          <div class="col-lg-5">
+            <div class="d-grid gap-4">
+              <div class="kc-card p-4">
+                <h2 class="h4 mb-3">Clinic Information</h2>
+                <ul class="list-unstyled d-grid gap-3 mb-0">
+                  <li class="d-flex align-items-start gap-3">
+                    <div class="icon-box">
+                      <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                      <div class="fw-semibold text-navy">Address</div>
+                      <div class="small text-secondary">420 Wellness Boulevard, Suite 200, Indiranagar, Bengaluru 560001</div>
+                    </div>
+                  </li>
+
+                  <li class="d-flex align-items-start gap-3">
+                    <div class="icon-box icon-box-green">
+                      <i class="bi bi-telephone" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                      <div class="fw-semibold text-navy">Phone</div>
+                      <a href="tel:+918041239876" class="small text-teal text-decoration-none fw-medium">+91 80 4123 9876</a>
+                    </div>
+                  </li>
+
+                  <li class="d-flex align-items-start gap-3">
+                    <div class="icon-box">
+                      <i class="bi bi-envelope" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                      <div class="fw-semibold text-navy">Email</div>
+                      <a href="mailto:care@kinesiscare.com" class="small text-teal text-decoration-none fw-medium">care@kinesiscare.com</a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="kc-card p-4">
+                <h2 class="h5 mb-3">Opening Hours</h2>
+                <ul class="list-unstyled d-grid gap-2 small mb-0">
+                  <li class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-secondary">Monday – Friday</span>
+                    <span class="fw-semibold text-navy">7:30 AM – 8:00 PM</span>
+                  </li>
+                  <li class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-secondary">Saturday</span>
+                    <span class="fw-semibold text-navy">8:00 AM – 6:00 PM</span>
+                  </li>
+                  <li class="d-flex justify-content-between py-1">
+                    <span class="text-secondary">Sunday</span>
+                    <span class="fw-semibold text-muted">Closed (Emergency On-Call)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="kc-card p-4 bg-navy text-white border-0">
+                <h2 class="h5 text-white mb-2">Connect With Us</h2>
+                <p class="small text-white-50 mb-3">
+                  Follow our clinical team for daily posture tips, mobility drills, and recovery stories.
+                </p>
+                <div class="d-flex gap-2">
+                  <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="KinesisCare on LinkedIn">
+                    <i class="bi bi-linkedin" aria-hidden="true"></i>
+                  </a>
+                  <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="KinesisCare on Instagram">
+                    <i class="bi bi-instagram" aria-hidden="true"></i>
+                  </a>
+                  <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="KinesisCare on Facebook">
+                    <i class="bi bi-facebook" aria-hidden="true"></i>
+                  </a>
+                  <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="KinesisCare on YouTube">
+                    <i class="bi bi-youtube" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="kc-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <i class="bi bi-heart-pulse-fill"></i>
+            </span>
+            <span class="font-heading fs-5 text-white">KinesisCare</span>
+          </a>
+          <p class="small mb-3">
+            Modern, evidence-based physiotherapy and rehabilitation center dedicated to restoring pain-free movement and long-term physical wellness.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="KinesisCare on LinkedIn">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="KinesisCare on Instagram">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="KinesisCare on Facebook">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="KinesisCare on YouTube">
+              <i class="bi bi-youtube" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h3 class="h6 text-uppercase mb-3">Quick Links</h3>
+          <ul class="list-unstyled d-grid gap-2 small mb-0">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html?type=appointment">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h3 class="h6 text-uppercase mb-3">Specializations</h3>
+          <ul class="list-unstyled d-grid gap-2 small mb-0">
+            <li><a href="about.html#methods">Orthopedic &amp; Spine Rehab</a></li>
+            <li><a href="about.html#methods">Sports Injury Recovery</a></li>
+            <li><a href="about.html#methods">Neurological Rehab</a></li>
+            <li><a href="about.html#methods">Post-Surgical Care</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h3 class="h6 text-uppercase mb-3">Contact &amp; Hours</h3>
+          <ul class="list-unstyled d-grid gap-2 small mb-0">
+            <li class="d-flex gap-2">
+              <i class="bi bi-geo-alt text-teal mt-1" aria-hidden="true"></i>
+              <span>420 Wellness Boulevard, Suite 200, Bengaluru 560001</span>
+            </li>
+            <li class="d-flex gap-2">
+              <i class="bi bi-telephone text-teal" aria-hidden="true"></i>
+              <a href="tel:+918041239876">+91 80 4123 9876</a>
+            </li>
+            <li class="d-flex gap-2">
+              <i class="bi bi-envelope text-teal" aria-hidden="true"></i>
+              <a href="mailto:care@kinesiscare.com">care@kinesiscare.com</a>
+            </li>
+            <li class="d-flex gap-2">
+              <i class="bi bi-clock text-teal mt-1" aria-hidden="true"></i>
+              <span>Mon–Sat: 7:30 AM – 8:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small text-secondary gap-2">
+        <span>&copy; 2026 KinesisCare Physiotherapy &amp; Rehabilitation Center. All rights reserved.</span>
+        <span>Evidence-Based Care • Patient-First Rehabilitation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
